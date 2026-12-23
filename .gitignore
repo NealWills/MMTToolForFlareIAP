@@ -73,3 +73,8 @@ fastlane/test_output
 iOSInjectionProject/
 
 .sentryclirc
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Package.resolved

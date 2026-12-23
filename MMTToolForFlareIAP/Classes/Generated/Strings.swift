@@ -356,13 +356,9 @@ extension L10n {
 
 // swiftlint:disable convenience_type
 private final class BundleToken {
-    static let bundle: Bundle = {
-        #if SWIFT_PACKAGE
-            return Bundle.module
-        #else
-            return Bundle(for: BundleToken.self)
-        #endif
-    }()
+    // No bundled resources exist, so L10n always falls back to the inline
+    // English values; Bundle.module is unavailable without declared resources.
+    static let bundle: Bundle = Bundle(for: BundleToken.self)
 }
 
 // swiftlint:enable convenience_type

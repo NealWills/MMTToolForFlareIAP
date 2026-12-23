@@ -4,6 +4,19 @@ All notable changes to this project are documented in this file.
 
 The format loosely follows Keep a Changelog and is based on the Git commit history.
 
+## [0.1.18] - 2026-12-23
+
+### Fixed
+- Fixed a compile error when the library is consumed via Swift Package Manager: the generated `BundleToken` now uses `Bundle(for:)` instead of `Bundle.module`, which is not synthesized because the package declares no resources. Localization continues to use the inline fallback strings, so behavior is unchanged.
+
+### Added
+- Added `ExampleSPM`, an iOS example app that integrates the library through a local Swift package reference, using the UIScene lifecycle required by the Xcode 26 SDK.
+
+## [0.1.17] - 2026-12-23
+
+### Added
+- Added `Package.swift` for Swift Package Manager support.
+
 ## [0.1.16] - 2026-04-10
 
 ### Changed
